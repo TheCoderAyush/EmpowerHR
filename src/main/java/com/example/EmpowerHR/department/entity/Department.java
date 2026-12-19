@@ -28,7 +28,7 @@ public class Department {
 
     boolean active;
 
-    int code;
+    String code;
 
 
 

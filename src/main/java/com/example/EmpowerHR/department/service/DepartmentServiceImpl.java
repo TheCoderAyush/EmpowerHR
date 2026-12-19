@@ -95,6 +95,7 @@ public class DepartmentServiceImpl implements DepartmentService {
 
         departmentResponseDto.setName(department.getName());
         departmentResponseDto.setCode(department.getCode());
+        departmentResponseDto.setId(department.getId());
          return departmentResponseDto;
     }
 

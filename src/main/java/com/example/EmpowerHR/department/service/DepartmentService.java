@@ -7,13 +7,13 @@ import java.util.List;
 
 public interface DepartmentService {
 
-    public DepartmentResponseDto createDepartment(DepartmentRequestDto department);
+    DepartmentResponseDto createDepartment(DepartmentRequestDto department);
 
-    public DepartmentResponseDto  updateDepartment(DepartmentRequestDto requestDto,Long id);
+     DepartmentResponseDto  updateDepartment(DepartmentRequestDto requestDto,Long id);
 
-    public void deleteDepartment(Long id);
+     void deleteDepartment(Long id);
 
-    public DepartmentResponseDto getADepartment(Long id);
+     DepartmentResponseDto getADepartment(Long id);
 
-    public List<DepartmentResponseDto> getAllDepartment();
+     List<DepartmentResponseDto> getAllDepartment();
 }

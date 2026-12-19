@@ -8,8 +8,10 @@ import lombok.Setter;
 @Getter
 public class DepartmentResponseDto {
 
+    Long id;
+
     String name;
 
 
-    int code;
+    String code;
 }

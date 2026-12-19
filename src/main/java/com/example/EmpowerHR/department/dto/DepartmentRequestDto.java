@@ -1,6 +1,8 @@
 package com.example.EmpowerHR.department.dto;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,9 +13,10 @@ import lombok.Setter;
 @NoArgsConstructor
 public class DepartmentRequestDto {
 
-    @NotNull
+    @NotBlank(message = "Name cannot Be Blanked")
+            @Size(min = 3,max = 100)
     String name;
 
-    @NotNull
-    int code;
+    @NotBlank(message = "Code Cannot Be Blanked")
+    String code;
 }
