@@ -9,6 +9,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 @Setter
 @Getter
 @NoArgsConstructor
@@ -21,5 +23,13 @@ public class Department {
     long id;
 
     String name;
+
+    LocalDateTime createdAt;
+
+    boolean active;
+
+    int code;
+
+
 
 }
