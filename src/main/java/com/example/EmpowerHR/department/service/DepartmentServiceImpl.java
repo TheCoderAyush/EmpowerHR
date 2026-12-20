@@ -4,6 +4,7 @@ import com.example.EmpowerHR.department.dto.DepartmentRequestDto;
 import com.example.EmpowerHR.department.dto.DepartmentResponseDto;
 import com.example.EmpowerHR.department.entity.Department;
 import com.example.EmpowerHR.department.exception.DuplicationException;
+import com.example.EmpowerHR.department.exception.ResourceNotFoundException;
 import com.example.EmpowerHR.department.repository.DepartmentRepository;
 import org.springframework.stereotype.Service;
 import  java.util.*;
@@ -38,7 +39,7 @@ public class DepartmentServiceImpl implements DepartmentService {
     @Override
     public DepartmentResponseDto updateDepartment(DepartmentRequestDto requestDto,Long id){
 
-        Department department = departmentRepository.findByIdAndActiveIsTrue(id);
+        Department department = departmentRepository.findByIdAndActiveIsTrue(id).orElseThrow(()-> new ResourceNotFoundException("Department NOt Available"));
 
         if(existsName(department)) throw new DuplicationException("Department with this name already Exists");
 
@@ -54,7 +55,7 @@ public class DepartmentServiceImpl implements DepartmentService {
     @Override
     public List<DepartmentResponseDto> getAllDepartment(){
 
-        List<Department> getAll = departmentRepository.findByActiveIsTrue();
+        List<Department> getAll = departmentRepository.findByActiveIsTrue().orElseThrow(()-> new ResourceNotFoundException("Department Not Available"));
 
         return getAll.stream().map(this::entityToDto).toList();
     }
@@ -62,7 +63,7 @@ public class DepartmentServiceImpl implements DepartmentService {
     @Override
     public DepartmentResponseDto getADepartment(Long id){
 
-       Department department = departmentRepository.findByIdAndActiveIsTrue(id);
+       Department department = departmentRepository.findByIdAndActiveIsTrue(id).orElseThrow(()-> new ResourceNotFoundException("Department Not Available"));
         return entityToDto(department);
     }
 
@@ -70,7 +71,7 @@ public class DepartmentServiceImpl implements DepartmentService {
     @Override
     public void deleteDepartment(Long id){
 
-        Department department = departmentRepository.findByIdAndActiveIsTrue(id);
+        Department department = departmentRepository.findByIdAndActiveIsTrue(id).orElseThrow(()-> new ResourceNotFoundException("Department NOt Available"));
         department.setActive(false);
 
         departmentRepository.save(department);
