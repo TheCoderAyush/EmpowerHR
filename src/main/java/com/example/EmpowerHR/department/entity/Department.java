@@ -1,15 +1,14 @@
 package com.example.EmpowerHR.department.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.example.EmpowerHR.employee.entity.Employee;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Setter
 @Getter
@@ -29,6 +28,9 @@ public class Department {
     boolean active;
 
     String code;
+
+    @OneToMany(mappedBy = "department",cascade = CascadeType.ALL)
+    private List<Employee> employee;
 
 
 

@@ -6,6 +6,8 @@ import com.example.EmpowerHR.department.entity.Department;
 import com.example.EmpowerHR.department.exception.DuplicationException;
 import com.example.EmpowerHR.department.exception.ResourceNotFoundException;
 import com.example.EmpowerHR.department.repository.DepartmentRepository;
+import com.example.EmpowerHR.employee.dto.ResponseDto;
+import com.example.EmpowerHR.employee.entity.Employee;
 import org.springframework.stereotype.Service;
 import  java.util.*;
 
@@ -77,6 +79,7 @@ public class DepartmentServiceImpl implements DepartmentService {
         departmentRepository.save(department);
 
     }
+
 
     public Department dtoToEntity(DepartmentRequestDto requestDto){
         Department department = new Department();

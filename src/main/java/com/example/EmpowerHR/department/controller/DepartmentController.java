@@ -4,6 +4,7 @@ package com.example.EmpowerHR.department.controller;
 import com.example.EmpowerHR.department.dto.DepartmentRequestDto;
 import com.example.EmpowerHR.department.dto.DepartmentResponseDto;
 import com.example.EmpowerHR.department.service.DepartmentService;
+import com.example.EmpowerHR.employee.entity.Employee;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
