@@ -1,0 +1,49 @@
+package com.example.EmpowerHR.attendance.controller;
+
+import com.example.EmpowerHR.attendance.dto.AttendRequestDto;
+import com.example.EmpowerHR.attendance.dto.AttendResponseDto;
+import com.example.EmpowerHR.attendance.service.AttendanceService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/attendence")
+public class AttendanceController {
+
+    private final AttendanceService attendanceService;
+
+    AttendanceController(AttendanceService attendanceService){
+        this.attendanceService=attendanceService;
+    }
+
+    @PostMapping("/checkIn")
+    public ResponseEntity<AttendResponseDto> checkIn(@RequestBody AttendRequestDto requestDto){
+
+        return ResponseEntity.ok(attendanceService.saveCheckIn(requestDto));
+
+    }
+
+    @PutMapping("/checkOut")
+    public ResponseEntity<String> checkOut(@RequestBody AttendRequestDto requestDto){
+
+        return ResponseEntity.ok(attendanceService.saveCheckOut(requestDto));
+    }
+
+    @GetMapping("/{id}")
+
+    public ResponseEntity<List<AttendResponseDto>> getEmployeeAttendence(@PathVariable  Long id){
+
+        return ResponseEntity.ok(attendanceService.getEmployeeAttendance(id));
+    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteEmpAttendance(@PathVariable Long id){
+
+        attendanceService.deleteEmployeeAttendance(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+
+}
