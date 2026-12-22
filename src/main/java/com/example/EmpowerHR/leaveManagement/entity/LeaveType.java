@@ -5,5 +5,6 @@ public enum LeaveType {
     SICK,
     MATERNITY,
     PATERNITY,
-    UNPAID
+    UNPAID,
+    INTERNSHIP
 }

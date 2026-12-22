@@ -1,6 +1,8 @@
 package com.example.EmpowerHR.leaveManagement.dto;
 
 import com.example.EmpowerHR.leaveManagement.entity.LeaveType;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,14 +12,20 @@ import java.time.LocalDate;
 @Getter
 public class LeaveRequestDto {
 
+    @NotNull(message = "Starting Date should not be Null")
     private LocalDate startDate;
+    @NotNull(message = "End Date Should be Given")
     private LocalDate endDate;
 
-    private String reason;
-    private int leaveDays;
+   // @NotBlank(message = "Reason Should be given")
+   // private String reason;
 
+
+
+    @NotNull
     private LeaveType type;
 
+    @NotNull
     private Long employeeId;
 
 }

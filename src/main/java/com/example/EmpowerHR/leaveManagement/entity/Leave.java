@@ -10,6 +10,7 @@ import java.time.LocalDate;
 @Setter
 @Getter
 @Entity
+@Table(name = "LeavesTable")
 public class Leave {
 
     @Id
@@ -18,15 +19,15 @@ public class Leave {
     private LocalDate startDate;
     private LocalDate endDate;
 
-    private String reason;
-    private int leaveDays;
+    //private String reason;
+    private long leaveDays;
     @Enumerated(EnumType.STRING)
     private LeaveStatus status;
     @Enumerated(EnumType.STRING)
     private LeaveType type;
 
     @ManyToOne
-    @JoinColumn(name = "employeeId")
+    @JoinColumn(name = "employee_Id")
     private Employee employee;
 
     private LocalDate appliedDate;
