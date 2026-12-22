@@ -1,0 +1,36 @@
+package com.example.EmpowerHR.leaveManagement.entity;
+
+import com.example.EmpowerHR.employee.entity.Employee;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDate;
+
+@Setter
+@Getter
+@Entity
+public class Leave {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
+    private LocalDate startDate;
+    private LocalDate endDate;
+
+    private String reason;
+    private int leaveDays;
+    @Enumerated(EnumType.STRING)
+    private LeaveStatus status;
+    @Enumerated(EnumType.STRING)
+    private LeaveType type;
+
+    @ManyToOne
+    @JoinColumn(name = "employeeId")
+    private Employee employee;
+
+    private LocalDate appliedDate;
+    private LocalDate operationalDate;
+
+
+}
