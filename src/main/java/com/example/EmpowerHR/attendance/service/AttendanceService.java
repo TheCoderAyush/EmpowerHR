@@ -2,6 +2,7 @@ package com.example.EmpowerHR.attendance.service;
 
 import com.example.EmpowerHR.attendance.dto.AttendRequestDto;
 import com.example.EmpowerHR.attendance.dto.AttendResponseDto;
+import com.example.EmpowerHR.attendance.dto.MonthlyResponseDto;
 import com.example.EmpowerHR.attendance.entity.Attendance;
 import com.example.EmpowerHR.attendance.entity.AttendanceStatus;
 import com.example.EmpowerHR.attendance.repository.AttendanceRepository;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.YearMonth;
 import java.util.List;
 
 @Service
@@ -46,7 +48,7 @@ public class AttendanceService {
 
         Duration duration = Duration.between(attendance.getCheckInTime(),attendance.getCheckOutTime());
 
-        long getDuration =  duration.toHours();
+        long getDuration =  duration.toMinutes();
         attendance.setDuration(getDuration);
         attendenceRepository.save(attendance);
         
@@ -91,8 +93,22 @@ public class AttendanceService {
         responseDto.setLocalDate(attendance.getLocalDate());
         responseDto.setEmployeeId(attendance.getEmployee().getId());
         responseDto.setEmpName(attendance.getEmployee().getName());
+        responseDto.setStatus(attendance.getStatus());
+        responseDto.setDuration(attendance.getDuration());
 
         return responseDto;
+    }
+
+    public MonthlyResponseDto entityToMonDto(Attendance attendance){
+        MonthlyResponseDto monthlyResponseDto = new MonthlyResponseDto();
+
+        monthlyResponseDto.setEmployeeId(attendance.getEmployee().getId());
+        monthlyResponseDto.setStatus(attendance.getStatus());
+        monthlyResponseDto.setDuration(attendance.getDuration());
+        monthlyResponseDto.setEmpName(attendance.getEmployee().getName());
+
+        return monthlyResponseDto;
+
     }
     public boolean isDuplicateCheckIn(Attendance attendance){
       return attendenceRepository.existsByEmployeeIdAndLocalDate(attendance.getEmployee().getId(),LocalDate.now());
@@ -102,5 +118,22 @@ public class AttendanceService {
         return attendance.getCheckOutTime() != null;
     }
 
+    public List<MonthlyResponseDto> getDateWiseReport(LocalDate date){
+        List<Attendance> attendance = attendenceRepository.findByLocalDate(date);
 
+        return attendance.stream().map(this::entityToMonDto).toList();
+
+    }
+
+    public List<MonthlyResponseDto> getMonthlyAttendance(int year, int month){
+
+        YearMonth yearMonth = YearMonth.of(year,month);
+
+        LocalDate startDate = yearMonth.atDay(1);
+        LocalDate endDate = yearMonth.atEndOfMonth();
+
+        List<Attendance> attendances = attendenceRepository.findByLocalDateBetween(startDate,endDate);
+
+        return attendances.stream().map(this::entityToMonDto).toList();
+    }
 }

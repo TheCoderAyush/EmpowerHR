@@ -5,7 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,7 +17,11 @@ public interface AttendanceRepository extends JpaRepository<Attendance,Long> {
 
    List<Attendance> findByEmployeeId(Long id);
 
-   void deleteByEmployeeId(Long id);
+   List<Attendance> findByLocalDate(LocalDate date);
+
+   List<Attendance> findByLocalDateBetween(LocalDate startDate, LocalDate endDate);
+
+
 
 
 }

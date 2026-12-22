@@ -4,8 +4,6 @@ import com.example.EmpowerHR.employee.entity.Employee;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -23,7 +21,7 @@ public class Attendance {
     private Long duration;
 
     @Enumerated(EnumType.STRING)
-    private AttendanceStatus status;
+    private AttendanceStatus status=AttendanceStatus.ABSENT;
 
     @ManyToOne
     @JoinColumn(name = "employee_id")
