@@ -26,6 +26,7 @@ public class Leave {
     @Enumerated(EnumType.STRING)
     private LeaveType type;
 
+    private long year;
     @ManyToOne
     @JoinColumn(name = "employee_Id")
     private Employee employee;

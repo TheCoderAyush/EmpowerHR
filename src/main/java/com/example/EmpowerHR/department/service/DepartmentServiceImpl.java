@@ -3,11 +3,9 @@ package com.example.EmpowerHR.department.service;
 import com.example.EmpowerHR.department.dto.DepartmentRequestDto;
 import com.example.EmpowerHR.department.dto.DepartmentResponseDto;
 import com.example.EmpowerHR.department.entity.Department;
-import com.example.EmpowerHR.department.exception.DuplicationException;
-import com.example.EmpowerHR.department.exception.ResourceNotFoundException;
+import com.example.EmpowerHR.exception.DuplicationException;
+import com.example.EmpowerHR.exception.ResourceNotFoundException;
 import com.example.EmpowerHR.department.repository.DepartmentRepository;
-import com.example.EmpowerHR.employee.dto.ResponseDto;
-import com.example.EmpowerHR.employee.entity.Employee;
 import org.springframework.stereotype.Service;
 import  java.util.*;
 

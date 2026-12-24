@@ -11,11 +11,15 @@ import java.util.Optional;
 
 @Repository
 public interface LeaveRepository extends JpaRepository<Leave,Long> {
-    Optional<List<Leave>> findByStatus(LeaveStatus status);
+    List<Leave> findByStatus(LeaveStatus status);
 
     boolean existsByEmployeeIdAndStatusIsOrStatusIs(long employeeId,LeaveStatus status,LeaveStatus status2);
 
-    Optional<List<Leave>> findByEmployeeId(long employeeId);
+   // List<Leave> findByEmployeeId(long employeeId);
 
-    Optional<List<Leave>> findByType(LeaveType type);
+    List<Leave> findByType(LeaveType type);
+
+    Optional<Leave> findByIdAndStatusIs(long leaveId,LeaveStatus status);
+
+    List<Leave> findByEmployeeIdAndYear(Long employeeId, Long year);
 }

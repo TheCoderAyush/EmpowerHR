@@ -3,8 +3,9 @@ package com.example.EmpowerHR.leaveManagement.entity;
 public enum LeaveType {
     CASUAL,
     SICK,
-    MATERNITY,
-    PATERNITY,
+   // MATERNITY,
+  //  PATERNITY,
     UNPAID,
-    INTERNSHIP
+  //  INTERNSHIP,
+    PAID
 }

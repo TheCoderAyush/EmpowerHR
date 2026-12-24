@@ -28,4 +28,5 @@ public class LeaveResponseDto {
     private Long employeeId;
     private LocalDate appliedDate;
     private LocalDate operationalDate;
+    private Long year;
 }

@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.IllegalFormatCodePointException;
 import java.util.List;
 
 
@@ -34,6 +35,7 @@ public class LeaveService  {
     public LeaveResponseDto applyLeave(LeaveRequestDto requestDto){
         if (!(isBefore(requestDto.getStartDate(),requestDto.getEndDate()))) throw new WrongDateFormat("Start date should not be after end date");
         if (isApplyingAgainForLeave(requestDto)) throw  new DuplicationException("You Leave is still Pending \nCannot apply Again");
+        if (isTerminated(requestDto.getEmployeeId())) throw new ResourceNotFoundException("EMPLOYEE IS TERMINATED");
       Leave leave=  leaveRespository.save(dtoToEntity(requestDto));
 
         return entityToDto(leave);
@@ -52,6 +54,7 @@ public class LeaveService  {
         leave.setStartDate(requestDto.getStartDate());
         leave.setEndDate(requestDto.getEndDate());
         leave.setAppliedDate(LocalDate.now());
+        leave.setYear(LocalDate.now().getYear());
 
         return leave;
     }
@@ -66,7 +69,9 @@ public class LeaveService  {
                leave.getType(),
                leave.getEmployee().getId(),
                leave.getAppliedDate(),
-               leave.getOperationalDate()
+               leave.getOperationalDate(),
+               leave.getYear()
+
        );
        return leaveResponseDto;
     }
@@ -84,7 +89,8 @@ public class LeaveService  {
 
 
     public List<LeaveResponseDto> getApplicationByStatus(LeaveStatus status){
-        List<Leave> leaves = leaveRespository.findByStatus(status).orElseThrow(()-> new ResourceNotFoundException("No "+status+" leaves Exists"));
+        List<Leave> leaves = leaveRespository.findByStatus(status);
+        if (leaves.isEmpty()) throw new ResourceNotFoundException("NO SUCH IS EXISTS");
         return leaves.stream().map(this::entityToDto).toList();
     }
 
@@ -93,17 +99,24 @@ public class LeaveService  {
          return leaveRespository.existsByEmployeeIdAndStatusIsOrStatusIs(requestDto.getEmployeeId(),LeaveStatus.PENDING,LeaveStatus.REJECTED);
     }
 
-    public List<LeaveResponseDto> getLeavesOfEmployee(long emloyeeId){
+    public List<LeaveResponseDto> getLeavesOfEmployee(long emloyeeId,long year){
 
-         List<Leave> leave = leaveRespository.findByEmployeeId(emloyeeId).orElseThrow(()-> new ResourceNotFoundException("Employee Not Exists"));
+         List<Leave> leave = leaveRespository.findByEmployeeIdAndYear(emloyeeId,year);
 
+         if (leave.isEmpty()) throw new ResourceNotFoundException("No Employee Exists");
          return leave.stream().map(this::entityToDto).toList();
     }
 
 
     public List<LeaveResponseDto> getLeavesByType(LeaveType type){
-         List<Leave> leave = leaveRespository.findByType(type).orElseThrow(()-> new ResourceNotFoundException("No "+type+" leave Exist"));
+         List<Leave> leave = leaveRespository.findByType(type);
+         if (leave.isEmpty()) throw  new ResourceNotFoundException("NO SUCH LEAVE APPLICATION EXISTS");
          return leave.stream().map(this::entityToDto).toList();
     }
+
+    public boolean isTerminated(Long id){
+         return employeeRepository.existsByIdAndStatusIs(id,EmployeeStatus.TERMINATED);
+    }
+
 
 }

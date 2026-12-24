@@ -1,8 +1,8 @@
 package com.example.EmpowerHR.employee.service;
 
 import com.example.EmpowerHR.department.entity.Department;
-import com.example.EmpowerHR.department.exception.DuplicationException;
-import com.example.EmpowerHR.department.exception.ResourceNotFoundException;
+import com.example.EmpowerHR.exception.DuplicationException;
+import com.example.EmpowerHR.exception.ResourceNotFoundException;
 import com.example.EmpowerHR.department.repository.DepartmentRepository;
 import com.example.EmpowerHR.employee.dto.RequestDto;
 import com.example.EmpowerHR.employee.dto.ResponseDto;
@@ -10,6 +10,7 @@ import com.example.EmpowerHR.employee.dto.UpdateRequestDto;
 import com.example.EmpowerHR.employee.entity.Employee;
 import com.example.EmpowerHR.employee.entity.EmployeeStatus;
 import com.example.EmpowerHR.employee.repository.EmployeeRepository;
+import com.example.EmpowerHR.leaveManagement.service.LeaveBalanceMaintainance;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -19,12 +20,14 @@ import java.util.List;
 
 public class EmployeeServiceImp implements EmployeeService{
 
-    private EmployeeRepository employeeRepository;
-    private DepartmentRepository departmentRepository;
+    private final EmployeeRepository employeeRepository;
+    private final DepartmentRepository departmentRepository;
+    private final LeaveBalanceMaintainance maintainance;
 
-    EmployeeServiceImp(EmployeeRepository employeeRepository,DepartmentRepository departmentRepository){
+    EmployeeServiceImp(EmployeeRepository employeeRepository,DepartmentRepository departmentRepository,LeaveBalanceMaintainance maintainance){
         this.employeeRepository=employeeRepository;
         this.departmentRepository=departmentRepository;
+        this.maintainance=maintainance;
     }
 
     @Override
@@ -38,6 +41,7 @@ public class EmployeeServiceImp implements EmployeeService{
     //    if (existsPhoneNo(employee)) throw new DuplicationException("Employee with this PHone Number Already Exists");
 
         employeeRepository.save(employee);
+        maintainance.initializeLeaves(employee);
 
         return entityToDto(employee);
     }
