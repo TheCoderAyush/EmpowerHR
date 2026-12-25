@@ -20,7 +20,8 @@ public class Salary {
     private BigDecimal allowances;
     private BigDecimal professionalTax;
     private BigDecimal pf;
+
     @ManyToOne
-    @JoinColumn(name = "employee_Id")
+    @JoinColumn(name = "employeeId")
     private Employee employee;
 }

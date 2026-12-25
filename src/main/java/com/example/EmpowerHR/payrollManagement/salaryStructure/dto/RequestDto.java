@@ -1,8 +1,4 @@
 package com.example.EmpowerHR.payrollManagement.salaryStructure.dto;
-
-import com.example.EmpowerHR.employee.entity.Employee;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,5 +19,5 @@ public class RequestDto {
     @NotNull(message = "provident fund Cannot be NUll")
     private BigDecimal pf;
     @NotNull(message = "EMployee Id cannot be null")
-    private long employeeId;
+    private Long employeeId;
 }
